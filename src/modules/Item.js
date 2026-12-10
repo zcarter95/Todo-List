@@ -7,4 +7,10 @@ export default class ToDoItem {
         this.priority = priority;
         this.parentProject = null;
     }
+
+    static fromData(data) {
+        const item = new ToDoItem(data.title, data.description, data.dueDate, data.priority);
+        item.id = data.id;
+        return item;
+    }
 }
